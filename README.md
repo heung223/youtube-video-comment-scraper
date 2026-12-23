@@ -1,4 +1,4 @@
-# YouTube Video and Comment Collector
+# YouTube Video and Comment Scraper
 
 A Python-based crawler that collects YouTube video metadata, comments, and replies using the YouTube Data API v3. It was used to collect data from news channels for research on moralized content and moralization.
 
@@ -20,6 +20,17 @@ A Python-based crawler that collects YouTube video metadata, comments, and repli
 | Collection status | Retrieval timestamp, page checkpoint, completion or unavailability status |
 
 The target channels and video ranges are configurable. Commenter display names and channel IDs are omitted from the collected records.
+
+## How It Works
+
+The collector uses each channel's automatically generated **uploads playlist**, whose ID is returned by `channels.list` as `contentDetails.relatedPlaylists.uploads`. It retrieves video IDs through `playlistItems.list`, following `nextPageToken` in batches of up to 50 items. It then requests video metadata through `videos.list` and collects comments and replies for the selected videos.
+
+In the original research workflow, this uploads-playlist approach was used to collect metadata for up to the **20,000 most recent videos per news channel**. This describes the collection scope reported for that workflow. Availability depends on the items returned by YouTube, and the current API documentation does not guarantee a fixed 20,000-video limit.
+
+The published notebook defaults to `MAX_PAGES_PER_CHANNEL = 50`, allowing up to **2,500 playlist entries per channel per run**. Setting it to `400` allows up to 20,000 entries in a fresh run. Actual saved records may be fewer when videos are unavailable. Each rerun resumes from the saved checkpoint, so this setting limits pages processed per run rather than the total number of stored videos.
+
+- [Uploads-playlist workflow](https://developers.google.com/youtube/v3/guides/implementation/videos#videos-uploaded-by-a-channel)
+- [Playlist pagination](https://developers.google.com/youtube/v3/docs/playlistItems/list)
 
 ## Collection Pipeline
 
@@ -79,6 +90,17 @@ YouTube Data API v3를 이용해 유튜브 영상 정보, 댓글 및 대댓글�
 | 수집 상태 | 수집 시각, 페이지 체크포인트, 완료 또는 접근 불가 상태 |
 
 수집 대상 채널과 영상 범위를 설정할 수 있습니다. 댓글 작성자의 표시 이름과 채널 ID는 수집 데이터에서 제외됩니다.
+
+## 작동 원리
+
+각 채널에 자동으로 생성되는 **업로드 재생목록(uploads playlist)**을 이용합니다. `channels.list`의 `contentDetails.relatedPlaylists.uploads`에서 재생목록 ID를 확인하고, `playlistItems.list`로 영상 ID를 최대 50개씩 조회합니다. `nextPageToken`을 따라 다음 페이지를 조회한 뒤, `videos.list`로 영상 정보를 가져오고 선택한 영상의 댓글과 대댓글을 수집합니다.
+
+원래 연구에서는 이 업로드 재생목록을 활용해 **뉴스 채널별 최신 최대 20,000개 영상의 정보**를 수집하는 방식을 사용했습니다. 이는 당시 연구의 수집 범위에 관한 설명입니다. 실제 조회 범위는 YouTube가 반환하는 항목에 따라 달라지며, 현재 API 문서에서 고정된 20,000개 제한을 보장하지는 않습니다.
+
+공개 노트북의 기본값은 `MAX_PAGES_PER_CHANNEL = 50`으로, **한 번 실행할 때 채널별 재생목록 항목을 최대 2,500개** 처리합니다. 새로 수집할 때 값을 `400`으로 설정하면 최대 20,000개 항목을 조회할 수 있습니다. 접근할 수 없는 영상이 있으면 실제 저장 건수는 줄어들 수 있습니다. 재실행하면 저장된 체크포인트에서 이어가므로, 이 설정은 누적 영상 수가 아닌 실행당 처리 페이지 수를 제한합니다.
+
+- [업로드 재생목록을 이용한 수집 방식](https://developers.google.com/youtube/v3/guides/implementation/videos#videos-uploaded-by-a-channel)
+- [재생목록 페이지 조회](https://developers.google.com/youtube/v3/docs/playlistItems/list)
 
 ## 수집 과정
 
