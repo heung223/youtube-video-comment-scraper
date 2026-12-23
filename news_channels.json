@@ -1,0 +1,51 @@
+[
+  {
+    "media_name": "KBS",
+    "channel_handle": "newskbs",
+    "channel_id": "UCcQTRi69dsVYHN3exePtZ1A"
+  },
+  {
+    "media_name": "MBC",
+    "channel_handle": "MBCNEWS11",
+    "channel_id": "UCF4Wxdo3inmxP-Y59wXDsFw"
+  },
+  {
+    "media_name": "SBS",
+    "channel_handle": "sbsnews8",
+    "channel_id": "UCkinYTS9IHqOEwR1Sze2JTw"
+  },
+  {
+    "media_name": "YTN",
+    "channel_handle": "ytnnews24",
+    "channel_id": "UChlgI3UHCOnwUGzWzbJ3H5w"
+  },
+  {
+    "media_name": "JTBC",
+    "channel_handle": "jtbc_news",
+    "channel_id": "UCsU-I-vHLiaMfV_ceaYz5rQ"
+  },
+  {
+    "media_name": "KNN",
+    "channel_handle": "KNN_NEWS",
+    "channel_id": "UC1ifSsWUG241rRfK0ezYCgA"
+  },
+  {
+    "media_name": "채널 A",
+    "channel_handle": "channelA-news",
+    "channel_id": "UCfq4V1DAuaojnr2ryvWNysw"
+  },
+  {
+    "media_name": "MBN",
+    "channel_handle": "mbn",
+    "channel_id": "UCG9aFJTZ-lMCHAiO1KJsirg"
+  },
+  {
+    "media_name": "TV조선",
+    "channel_handle": "tvchosunnews",
+    "channel_id": "UCWlV3Lz_55UaX4JsMj-z__Q"
+  },
+  {
+    "media_name": "OBS",
+    "channel_id": "UComhAmtkBwTPF_PvwN8Gc6w"
+  }
+]

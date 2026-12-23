@@ -1,3 +1,8 @@
-requests
+google-api-python-client
 pandas
+numpy
+rich
+tqdm
+ipywidgets
+requests
 jupyter
