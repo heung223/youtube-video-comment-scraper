@@ -1,6 +1,6 @@
-# YouTube Research Collector
+# YouTube Video and Comment Collector
 
-A Python-based data collection pipeline using the YouTube Data API v3, developed to support research on moral framing, moralization, and online discourse in news media.
+A Python-based crawler that collects YouTube video metadata, comments, and replies using the YouTube Data API v3. It was used to collect data from news channels for research on moralized content and moralization.
 
 ## Key Features
 
@@ -57,9 +57,9 @@ To be determined.
 
 ---
 
-# 유튜브 연구 데이터 수집기
+# 유튜브 영상·댓글 수집기
 
-뉴스 미디어의 도덕적 프레이밍, 도덕화 및 온라인 담론 연구를 위해 개발된 YouTube Data API v3 기반 Python 데이터 수집 파이프라인입니다.
+YouTube Data API v3를 이용해 유튜브 영상 정보, 댓글 및 대댓글을 수집하는 Python 기반 크롤러입니다. 도덕화된 콘텐츠와 도덕화 연구를 위해 뉴스 채널의 데이터를 수집하는 데 사용했습니다.
 
 ## 주요 기능
 
