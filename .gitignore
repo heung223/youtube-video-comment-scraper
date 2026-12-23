@@ -1,0 +1,24 @@
+# Private API credentials and collected research data
+.env
+.env.*
+*.pem
+*.key
+/data/
+*.csv
+*.tsv
+*.sqlite3
+*.sqlite3-*
+*.db
+*.parquet
+*.xlsx
+*.zip
+
+# Local Python and Jupyter files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+.vscode/
+.idea/
